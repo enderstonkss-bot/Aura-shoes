@@ -124,42 +124,15 @@ const NUMERO_WHATSAPP = "584246754262";
    precio    : en USD, solo el número (usa punto para decimales: 35.50)
    precioAnterior : (opcional) si es mayor que precio, sale en "Ofertas"
    tallas    : tallas disponibles. Si está agotado, deja []
-   imagen    : 📸 PEGA AQUÍ TU ENLACE DIRECTO de Postimages o ImgBB, entre comillas.
-               Reemplaza todo el ejemplo(...) por tu enlace:
-                 imagen: "https://i.postimg.cc/XXXXXXX/mi-zapato.jpg",
-                 imagen: "https://i.ibb.co/XXXXXXX/mi-zapato.jpg",
-               (El "enlace directo" termina en .jpg, .png o .webp)
+   imagen    : ruta de la foto (carpeta "fotos/") o enlace directo, entre comillas
    destacado : true = aparece primero y con etiqueta
 
    Para agregar un producto, copia un bloque { ... }, y no olvides la coma.
    ============================================================ */
 const CATALOGO = [
-  { id: 1, nombre: "Aura Runner",  categoria: "Deportivos", precio: 45, tallas: [38,39,40,41,42],
-    imagen: ejemplo("#D8040C"), destacado: true },   // 📸 tu enlace aquí
-  { id: 2, nombre: "Nube Street",  categoria: "Casual",     precio: 38, tallas: [37,38,39,40],
-    imagen: ejemplo("#D9D6CF"), destacado: false },  // 📸 tu enlace aquí
-  { id: 3, nombre: "Terra Boot",   categoria: "Botas",      precio: 60, tallas: [39,40,41,42],
-    imagen: ejemplo("#B07D45", true), destacado: true },  // 📸 tu enlace aquí
-  { id: 4, nombre: "Pulse Trainer",categoria: "Deportivos", precio: 35, precioAnterior: 50, tallas: [37,38,40,41],
-    imagen: ejemplo("#2B2B2B"), destacado: false },  // 📸 tu enlace aquí
-  { id: 5, nombre: "Urban Classic",categoria: "Casual",     precio: 32, precioAnterior: 40, tallas: [37,38,39,40,41,42],
-    imagen: ejemplo("#35507A"), destacado: false },  // 📸 tu enlace aquí
-  { id: 6, nombre: "Noir Boot",    categoria: "Botas",      precio: 65, tallas: [38,39,41],
-    imagen: ejemplo("#1C1A19", true), destacado: false },  // 📸 tu enlace aquí
+  { id: 1, nombre: "Super Magma Caballero", categoria: "Botas", precio: 50, precioAnterior: 55, tallas: [40,41,42,43,44,45],
+    imagen: "fotos/super-magma-caballero.jpg", destacado: false },
 ];
-
-/* Dibuja las imágenes de ejemplo (funcionan sin enlaces externos).
-   Puedes borrar esta función cuando TODOS tus productos tengan enlace propio. */
-function ejemplo(color, bota) {
-  const cuerpo = bota
-    ? "M110 70 H200 L212 180 Q300 190 335 225 Q345 245 335 262 H100 Z"
-    : "M55 175 Q95 145 125 160 Q150 185 185 150 L230 140 Q270 205 340 215 Q368 230 355 262 H55 Z";
-  const cordones = bota
-    ? "M180 95 l34 8 M184 120 l34 8 M188 145 l34 8"
-    : "M190 165 l28 -22 M210 183 l28 -22 M232 198 l26 -22";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><ellipse cx="205" cy="305" rx="165" ry="10" fill="#000" opacity=".08"/><path d="${cuerpo}" fill="${color}"/><path d="${cordones}" stroke="#fff" stroke-width="8" stroke-linecap="round"/><rect x="50" y="258" width="310" height="30" rx="14" fill="#fff" stroke="#222" stroke-width="3"/></svg>`;
-  return "data:image/svg+xml," + encodeURIComponent(svg);
-}
 
 /* ============ A partir de aquí no necesitas editar ============ */
 const $ = s => document.querySelector(s);
