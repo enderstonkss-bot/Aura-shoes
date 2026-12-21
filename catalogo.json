@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": 1,
+    "marca": "Aura Shoes",
+    "nombre": "Bota Ejemplo",
+    "categoria": "Casual",
+    "precio": 40,
+    "precio_cop": 105000,
+    "tallas": [],
+    "imagen": "",
+    "destacado": false
+  }
+]
