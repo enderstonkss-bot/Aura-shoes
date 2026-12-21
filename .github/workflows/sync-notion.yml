@@ -29,5 +29,5 @@ jobs:
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync catalogo from Notion"
             git pull --rebase origin main
-git push
+            git push
           fi
