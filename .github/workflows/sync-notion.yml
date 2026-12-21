@@ -28,5 +28,6 @@ jobs:
           git add catalogo.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync catalogo from Notion"
-            git push
+            git pull --rebase origin main
+git push
           fi
