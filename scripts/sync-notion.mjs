@@ -60,27 +60,53 @@ const { results } = await res.json();
 const catalogo = results
   .map((page, index) => {
     const p = page.properties ?? {};
-    const nombre = p.Nombre?.title?.[0]?.plain_text?.trim() ?? "";
-    const estado = p.Estado?.select?.name ?? p.Estado?.status?.name ?? "Disponible";
+    const nombre =
+      p.Modelo?.title?.[0]?.plain_text?.trim() ??
+      p.Nombre?.title?.[0]?.plain_text?.trim() ??
+      "";
+
+    const estado =
+      p.Estado?.select?.name ??
+      p.Estado?.status?.name ??
+      "Disponible";
+
     if (!nombre || ["agotado", "borrador"].includes(estado.toLowerCase())) {
       return null;
     }
 
-    const tallas = (p.Tallas?.multi_select ?? []).map((t) => t.name);
+    const tallas =
+      p.Tallas?.multi_select?.map((t) => t.name) ??
+      (p.Tallas?.rich_text?.[0]?.plain_text
+        ? p.Tallas.rich_text[0].plain_text.split(",").map((s) => s.trim()).filter(Boolean)
+        : []);
+
     const imagen =
+      p.Foto?.files?.[0]?.external?.url ??
+      p.Foto?.files?.[0]?.file?.url ??
       p.ImagenURL?.url ??
       p.Imagen?.files?.[0]?.external?.url ??
       p.Imagen?.files?.[0]?.file?.url ??
       "";
 
+    const precio = Number(
+      p["Precio de Venta (USD)"]?.number ??
+      p["Precio Mayorista (COP)"]?.number ??
+      p.Precio?.number ??
+      0
+    );
+
+    const precio_cop = Number(p["Precio Mayorista (COP)"]?.number ?? 0);
+
     return {
       id: p.ID?.number ?? index + 1,
+      marca: p.Marca?.select?.name ?? p.Marca?.rich_text?.[0]?.plain_text ?? "Aura Shoes",
       nombre,
       categoria: p.Categoria?.select?.name ?? "Casual",
-      precio: Number(p.Precio?.number ?? 0),
+      precio,
+      precio_cop,
       tallas,
       imagen,
-      destacado: Boolean(p.Destacado?.checkbox),
+      destacado: Boolean(p.Destacado?.checkbox ?? p.Pub?.checkbox),
     };
   })
   .filter(Boolean);
